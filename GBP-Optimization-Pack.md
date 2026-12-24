@@ -133,7 +133,7 @@
 > A: Absolutely! We're based in Abbotsford but serve businesses across Metro Vancouver, the Fraser Valley, Surrey, Langley, Delta, and all of BC. Everything runs remotely — video calls, email updates, and cloud file sharing.
 
 ### Q: How much does a website cost?
-> A: Our Starter Package begins at $1,200 CAD for up to 5 pages. Every project is custom-quoted based on your needs. Contact us for a free, no-pressure estimate.
+> A: Our Starter Package begins at $2,500 CAD for up to 5 pages. Every project is custom-quoted based on your needs. Contact us for a free, no-pressure estimate.
 
 ### Q: How long does it take to build a website?
 > A: Most small business sites take 2–4 weeks from design approval to launch. We'll give you a firm timeline during our discovery call.
