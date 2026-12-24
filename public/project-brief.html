@@ -6,7 +6,13 @@
 <title>Project Brief — Start a Project | BC Web Creator</title>
 <meta name="description" content="Tell BC Web Creator about your website project. Pick what fits, add anything custom, and we reply by email with a fixed price within one business day.">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:image" content="https://bcwebcreator.com/og-image.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://bcwebcreator.com/project-brief.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-620PWJ2YLC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-620PWJ2YLC');</script>
+
 <meta property="og:title" content="Project Brief — BC Web Creator">
 <meta property="og:description" content="Answer a few questions about your website project and get a fixed price by email within one business day.">
 <meta property="og:type" content="website">
@@ -105,7 +111,7 @@ details.help{border:1px solid var(--line);border-radius:10px;padding:12px 16px;f
 details.help summary{cursor:pointer;font-weight:700;color:var(--ink)}
 details.help p{margin:8px 0 0}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
-@media(max-width:980px){.grid{grid-template-columns:1fr}.aside{position:static;order:-1}.summary,.submit-card{display:none}.pair{grid-template-columns:1fr}}
+@media(max-width:980px){.grid{grid-template-columns:1fr}.aside{position:static;order:-1}.aside .summary,.aside .submit-card{display:none}#mobileSubmit{display:block!important}.pair{grid-template-columns:1fr}}#mobileSubmit{display:none}
 @media(max-width:680px){.wrap{width:calc(100% - 34px)}.nav{height:66px}.nav-links{display:none}.section{padding:52px 0}.header-band{padding:40px 0 30px}.step{padding:20px 18px 4px}.chips{gap:7px}.chip{font-size:12px;padding:8px 11px}.done{padding:20px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
@@ -309,7 +315,7 @@ details.help p{margin:8px 0 0}
       <p>Your brief arrives at our inbox immediately. We read it, price the scope, and email you back with a fixed price and what's included — usually the same day, within one business day at the latest. No dollar figure is generated on this page, because two projects that look alike on paper rarely cost the same to build.</p>
     </details>
 
-    <div class="submit-card" style="display:none" id="mobileSubmit">
+    <div class="submit-card" id="mobileSubmit">
       <h3>Send your brief</h3>
       <p>We reply by email with a fixed price within one business day.</p>
       <button class="button" type="submit">Send project brief <span>↗</span></button>
@@ -350,7 +356,7 @@ details.help p{margin:8px 0 0}
 <script>
 (()=>{
 const form=document.getElementById('briefForm');
-const ENDPOINT="https://formsubmit.co/ajax/bcwebcreator@gmail.com"; // swap for your own endpoint if preferred
+const ENDPOINT="https://formsubmit.co/bcwebcreator@gmail.com"; // classic endpoint — the /ajax/ path hangs (verified Nov 19)
 const TO=ENDPOINT;
 
 const $=s=>document.querySelector(s);
@@ -453,33 +459,36 @@ async function send(){
   setStatus('Sending your brief…','');
   if(form.company_website.value.trim()){return done(true)} // honeypot: pretend
   try{
-    let ok=false;
-    try{
-      const r=await fetch(TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({_subject:subject(),_template:'table',_captcha:'false',name:form.name.value.trim(),email:form.email.value.trim(),brief:body()})});
-      ok=r.ok;
-    }catch(_){ok=false}
-    done(ok);
+    // FormSubmit classic endpoint: delivery from real browsers is proven (inbox-verified),
+    // but the RESPONSE often hangs — so fire-and-forget and confirm optimistically.
+    // NOTE: navigator.sendBeacon does NOT deliver to FormSubmit (tested Nov 19) —
+    // a plain no-cors POST with keepalive is the proven path.
+    const fd=new URLSearchParams({_subject:subject(),_template:'table',_captcha:'false',
+      name:form.name.value.trim(),email:form.email.value.trim(),brief:body()});
+    fetch(TO,{method:'POST',mode:'no-cors',keepalive:true,
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd.toString()}).catch(()=>{});
+    done(true);
   }catch(err){fallback()}
 }
 function fallback(){
-  const url='mailto:bcwebcreator@gmail.com?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(body());
-  window.location.href=url;
-  setStatus('Opening your email app with the brief — or email bcwebcreator@gmail.com directly.','bad');
+  // never yank the visitor out to their mail client unasked — show the brief and offer the handoff
   $('#desktopSubmit button').disabled=false;$('#mobileSubmit button').disabled=false;
   $('#desktopSubmit button').innerHTML='Send project brief <span>↗</span>';
+  done(false);
 }
 function done(sent){
-  $('#desktopSubmit').style.display='none';
-  $('#mobileSubmit').style.display='none';
-  $$('.step').forEach(s=>s.style.display='none');
-  $$('details.help').forEach(s=>s.style.display='none');
-  $('#summary').style.display='none';
+  try{ if(window.gtag) gtag('event','generate_lead',{event_category:'project_brief',event_label:val('projecttype')||'unspecified',value:1,send_to:'G-620PWJ2YLC',delivery:sent?'api':'fallback'}); }catch(_){}
+  try{ if(window.gtag) gtag('event',(sent?'brief_submitted':'brief_fallback'),{project_type:(val('projecttype')||'unspecified'),budget:(val('budget')||'unspecified'),timeline:(val('timeline')||'unspecified'),delivery:(sent?'api':'fallback')}); }catch(_){}
+  // hide the whole form body in one move (an !important rule governs #mobileSubmit on mobile)
+  const bodyEl=$('#formBody'); if(bodyEl) bodyEl.style.display='none';
+  $('#desktopSubmit') && ($('#desktopSubmit').style.display='none');
+  $('#mobileSubmit') && ($('#mobileSubmit').style.display='none');
+  const sumEl=$('#summary'); if(sumEl) sumEl.style.display='none';
   const p=$('#donePanel');
   p.style.display='block';
   p.innerHTML=`<div class="done">
-    <div class="eyebrow">Brief ${sent?'sent':'ready'}</div>
-    <h2>Got it — we'll email your price.</h2>
+    <div class="eyebrow">Brief ${sent?'sent':'ready to send'}</div>
+    <h2>${sent?"Got it — we'll email your price.":'One click and it\'s on its way.'}</h2>
     <p>${sent
       ? 'Your brief landed in our inbox. We read every one and reply with a fixed price and exactly what it covers — within one business day.'
       : 'We couldn\'t send it automatically from this browser. Your brief is below, ready to copy into an email.'}

@@ -12,9 +12,13 @@
 ## Pages
 
 - [Home](https://bcwebcreator.com/): services, portfolio, process, FAQ
+- [Project brief](https://bcwebcreator.com/project-brief.html): quote request form — project type, pages, features, design direction, timeline, budget, plus a free-text custom request box; every brief is priced individually and answered by email within one business day
 - [Web design in Abbotsford](https://bcwebcreator.com/abbotsford-web-design.html): home base, Fraser Valley businesses
 - [Web design in Vancouver](https://bcwebcreator.com/vancouver-web-design.html): Vancouver, Burnaby, Richmond, Coquitlam, North Shore
 - [Web design in Surrey and Langley](https://bcwebcreator.com/surrey-langley-web-design.html): trades, shops and service businesses
+- [Web design in Chilliwack](https://bcwebcreator.com/chilliwack-web-design.html): Fraser Valley east, seasonal and agricultural businesses
+- [Web design in Langley](https://bcwebcreator.com/langley-web-design.html): Township and City, Fort Langley, Walnut Grove, Willoughby, equestrian and winery businesses
+- [Web design in Mission](https://bcwebcreator.com/mission-web-design.html): District of Mission, Hatzic, Silverdale, trades and tourism
 - [Web Design Services](https://bcwebcreator.com/web-design.html): custom, fixed-price web design, what drives the price, FAQ
 - [SEO Services](https://bcwebcreator.com/seo-services.html): technical SEO included in every build, structured data, FAQ
 - [AEO & GEO Services](https://bcwebcreator.com/geo-aeo-optimization.html): answer engine / generative engine optimization so AI tools quote the business, FAQ
@@ -36,3 +40,5 @@
 - [Red Light Therapy](https://v0-red-light-therapy.vercel.app/): wellness service
 - [Fusion Flow Radio](https://v0-fusion-flow-radio.vercel.app/home): radio streaming platform
 - [Garth Buzzard Art](https://buzzardgraphics.com/): wildlife art and prints
+- [Pure Peak](https://thepurepeak.ca/): wholesale blank organic cotton and hemp shirts and shorts, single-page site, quote by email
+- [Organic Activewear](https://organicactivewear.ca/): apparel brand site for organic cotton and hemp pieces, made in Vancouver
