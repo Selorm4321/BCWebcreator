@@ -15,6 +15,11 @@
 - [Web design in Abbotsford](https://bcwebcreator.com/abbotsford-web-design.html): home base, Fraser Valley businesses
 - [Web design in Vancouver](https://bcwebcreator.com/vancouver-web-design.html): Vancouver, Burnaby, Richmond, Coquitlam, North Shore
 - [Web design in Surrey and Langley](https://bcwebcreator.com/surrey-langley-web-design.html): trades, shops and service businesses
+- [Web Design Services](https://bcwebcreator.com/web-design.html): custom, fixed-price web design, what drives the price, FAQ
+- [SEO Services](https://bcwebcreator.com/seo-services.html): technical SEO included in every build, structured data, FAQ
+- [AEO & GEO Services](https://bcwebcreator.com/geo-aeo-optimization.html): answer engine / generative engine optimization so AI tools quote the business, FAQ
+- [Google Business Profile Optimization](https://bcwebcreator.com/google-business-profile.html): GBP setup aligned with website structured data, FAQ
+- [Local SEO for Fraser Valley & Metro Vancouver](https://bcwebcreator.com/local-seo-fraser-valley.html): area pages, LocalBusiness schema, GBP alignment, FAQ
 
 ## Portfolio
 
