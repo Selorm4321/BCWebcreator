@@ -5,7 +5,7 @@
 - Services: custom web design, web development, SEO and performance, e-commerce, ongoing support
 - Process: Discovery Call, Design & Review, Build & Test, Launch & Support
 - Timeline: a typical small business site takes 2–4 weeks from design approval to launch
-- Pricing: depends on pages, features and integrations; most small business sites are a fixed-price package; free quote on request
+- Pricing: published starting prices on the pricing page; websites from $2,500, with the exact figure fixed in writing after a short call
 - Response time: within one business day. Hours: Monday–Friday, 09:00–17:00 Pacific
 - Contact: email bcwebcreator@gmail.com (email first)
 
@@ -20,6 +20,8 @@
 - [AEO & GEO Services](https://bcwebcreator.com/geo-aeo-optimization.html): answer engine / generative engine optimization so AI tools quote the business, FAQ
 - [Google Business Profile Optimization](https://bcwebcreator.com/google-business-profile.html): GBP setup aligned with website structured data, FAQ
 - [Local SEO for Fraser Valley & Metro Vancouver](https://bcwebcreator.com/local-seo-fraser-valley.html): area pages, LocalBusiness schema, GBP alignment, FAQ
+- [Pricing](https://bcwebcreator.com/pricing.html): starting prices for websites, care plans, GBP, local SEO, AEO/GEO and social media management, FAQ
+- [Social Media Management](https://bcwebcreator.com/social-media-management.html): monthly posting, reporting and paid ads management, from $450/month, FAQ
 
 ## Portfolio
 
